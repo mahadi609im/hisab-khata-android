@@ -4,7 +4,7 @@ The app opens your live site (Cloudflare) inside a WebView. The app only loads t
 version of the website shows up in the app the next time it is opened: no new APK needed.
 
 The app also lets the website save your data to Cloudflare (so it survives uninstall / new phone) and makes the
-✉️ and 💾 backup buttons work inside Android.
+✉️ and 💾 backup buttons work inside Androids.
 
 ## Build
 1. Repo → Settings → Secrets and variables → Actions → New secret: `APP_KEY` = the **same value** as in the website repo.
