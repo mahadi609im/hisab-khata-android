@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.maha609im.hisabkhata'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.maha609im.hisabkhata'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        // Same value as the APP_KEY secret in the website repo. Set by the GitHub Action.
+        buildConfigField 'String', 'APP_KEY', '"' + (System.getenv('APP_KEY') ?: '') + '"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

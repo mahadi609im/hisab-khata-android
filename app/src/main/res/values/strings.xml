@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">হিসাব খাতা</string>
+    <string name="backup_title">Ms হিসাব খাতা ব্যাকআপ</string>
+    <string name="backup_saved">ব্যাকআপ Downloads ফোল্ডারে সেভ হয়েছে</string>
+</resources>
