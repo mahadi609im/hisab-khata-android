@@ -13,6 +13,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -29,6 +30,10 @@ public class MainActivity extends Activity {
 
     private WebView web;
 
+    // File upload: remembers who is waiting for the chosen photo
+    private static final int PICK_FILE = 1;
+    private ValueCallback<Uri[]> fileCallback;
+
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -44,7 +49,20 @@ public class MainActivity extends Activity {
         applyCacheMode();
 
         web.addJavascriptInterface(new Bridge(), "V111");
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = callback;
+                try {
+                    startActivityForResult(params.createIntent(), PICK_FILE);
+                } catch (Exception e) {
+                    fileCallback = null;
+                    return false;
+                }
+                return true;
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -61,6 +79,15 @@ public class MainActivity extends Activity {
 
         if (saved == null) web.loadUrl(SITE);
         else web.restoreState(saved);
+    }
+
+    /** Gives the chosen photo back to the website. */
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != PICK_FILE || fileCallback == null) return;
+        fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultCode, data));
+        fileCallback = null;
     }
 
     /** Online: always check the site for a new version. Offline: open the last saved copy. */
